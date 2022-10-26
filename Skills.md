@@ -59,7 +59,7 @@
 
 ### 主动技能
 
-当前版本的插件包含以下这些技能，这些技能需要玩家主动触发才会工作：
+当前版本的插件包含以下这些技能可用，这些技能需要玩家主动触发才会工作：
 | ID | 描述 | 设置
 | --- | --- | ---
 | `morph:fake_equip` | 显示或隐藏自身装备 | 无
@@ -72,7 +72,7 @@
 
 ### 被动技能
 
-当前版本的插件包含以下这些被动技能，这些技能会自动触发：
+当前版本的插件包含以下这些被动技能可用，这些技能会自动触发：
 | ID | 描述
 | --- | ---
 | `morph:can_fly` | 飞行
@@ -89,10 +89,13 @@
 | `morph:reduce_fall_damage` | 减少10点摔落伤害
 | `morph:reduce_magic_damage` | 减少85%的魔法伤害
 | `morph:snowy` | 雪傀儡（
+| `morph:warden_less_aware` | 更不容易被真的监守者咆哮
 
 ## 设置技能
 
-### 弹射物设置
+<details close>
+
+<summary>弹射物设置</summary>
 
 ```JSONC
 {
@@ -111,7 +114,13 @@
 }
 ```
 
-### 状态效果设置
+<summary>插件默认的主动技能</summary>
+
+</details>
+
+<details close>
+
+<summary>状态效果设置</summary>
 
 ```JSONC
 {
@@ -133,7 +142,11 @@
 }
 ```
 
-### 爆炸设置
+</details>
+
+<details close>
+
+<summary>爆炸设置</summary>
 
 ```JSONC
 {
@@ -148,9 +161,13 @@
 
     //...
 }
-```
 
-### 传送设置
+```
+</details>
+
+<details close>
+
+<summary>传送设置</summary>
 
 ```JSONC
 {
@@ -164,3 +181,5 @@
     //...
 }
 ```
+
+</details>
