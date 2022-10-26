@@ -90,6 +90,7 @@
 | `morph:reduce_magic_damage` | 减少85%的魔法伤害
 | `morph:snowy` | 雪傀儡（
 | `morph:warden_less_aware` | 更不容易被真的监守者咆哮
+| `morph:chat_override` | 聊天覆盖（格式在config.yml中配置）
 
 ## 设置技能
 
