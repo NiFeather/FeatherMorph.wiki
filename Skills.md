@@ -4,12 +4,11 @@
 
 技能以JSON的格式存储在插件目录的`skills.json`中。
 
-```JSON
+```JSONC
 {
     "configurations":
     [
-        { ... },
-        { ... }
+        //在此存储技能配置
     ],
     "version": 1
 }
@@ -19,7 +18,7 @@
 
 要创建一个技能配置，你只需要在文件的`configurations`中依照下面的模板新建一个子项:
 
-```JSON
+```JSONC
 {
     "mobId": "foo:bar", //伪装ID，可以是"ld:foo"、"minecraft:bar"、"player:bazz"中的任何一种
     "skillCooldown": 20, //技能冷却
@@ -48,7 +47,7 @@
 
 ### 弹射物设置
 
-```JSON
+```JSONC
 {
     //...
 
@@ -67,7 +66,7 @@
 
 ### 状态效果设置
 
-```JSON
+```JSONC
 {
     //...
 
@@ -89,7 +88,7 @@
 
 ### 爆炸设置
 
-```JSON
+```JSONC
 {
     //...
 
@@ -106,7 +105,7 @@
 
 ### 传送设置
 
-```JSON
+```JSONC
 {
     //...
 
