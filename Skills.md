@@ -21,8 +21,9 @@
 ```JSONC
 {
     "mobId": "foo:bar", //伪装ID，可以是"ld:foo"、"minecraft:bar"、"player:bazz"中的任何一种
-    "skillCooldown": 20, //技能冷却
+    "skillCooldown": 20, //技能冷却（单位：刻）
     "skillId": "morph:skillid", //技能ID
+    "abilities": [], //此伪装拥有的所有被动技能
     "projective": {}, //技能设置
     "effect": {}, //技能设置
     "explosion": {}, //技能设置
@@ -30,7 +31,35 @@
 }
 ```
 
-当前版本的插件包含以下这些技能:
+例如, 如果想为`player:Notch`创建一个可以每3秒发射一只村民, 并且拥有飞行和火焰抗性, 那么可以这么写:
+
+```JSONC
+{
+    "mobId": "player:Notch",
+    "skillCooldown": 60,
+    "skillId": "morph:launch_projective",
+    "projective":
+    {
+        "name": "minecraft:villager",
+        "speed_multiplier": 1.0
+    },
+    "abilities":
+    [
+        "morph:can_fly",
+        "morph:fire_resistance"
+    ]
+}
+```
+
+* 配置中针对某个技能的设置如果不需要可以删除。
+* 像“player:foo”、“ld:bar”这样的子ID，插件会先查询他们的ID有没有配置，然后再查询其实体类型的ID配置，因此如果想为某个子ID禁用技能，为其单独创建一个“skillId”为“morph:none”的配置就行。
+    * 同理如果想为某个子ID设置特定的技能，单独为其创建配置即可。
+
+## 技能
+
+### 主动技能
+
+当前版本的插件包含以下这些技能，这些技能需要玩家主动触发才会工作：
 | ID | 描述 | 设置
 | --- | --- | ---
 | `morph:fake_equip` | 显示或隐藏自身装备 | 无
@@ -41,9 +70,27 @@
 | `morph:evoker` | 根据目标距离生成恼鬼或尖刺 | 无
 | `morph:none` | 声明某个ID没有技能 | 无
 
-* 配置中针对某个技能的设置如果不需要可以删除。
-* 像“player:foo”、“ld:bar”这样的子ID，插件会先查询他们的ID有没有配置，然后再查询其实体类型的ID配置，因此如果想为某个子ID禁用技能，为其单独创建一个“skillId”为“morph:none”的配置就行。
-    * 同理如果想为某个子ID设置特定的技能，单独为其创建配置即可。
+### 被动技能
+
+当前版本的插件包含以下这些被动技能，这些技能会自动触发：
+| ID | 描述
+| --- | ---
+| `morph:can_fly` | 飞行
+| `morph:breathe_under_water` | 水下呼吸
+| `morph:fire_resistance` | 火焰抗性
+| `morph:burns_under_sun` | 阳光下暴露时自燃
+| `morph:takes_damage_from_water` | 接触到水时受伤
+| `morph:night_vision` | 持续夜视
+| `morph:normal_jump_boost` | 持续获得跳跃提升II
+| `morph:small_jump_boost` | 持续获得跳跃提升I
+| `morph:speed` | 持续获得速度III
+| `morph:feather_falling` | 持续获得缓降
+| `morph:no_fall_damage` | 免疫摔落伤害
+| `morph:reduce_fall_damage` | 减少10点摔落伤害
+| `morph:reduce_magic_damage` | 减少85%的魔法伤害
+| `morph:snowy` | 雪傀儡（
+
+## 设置技能
 
 ### 弹射物设置
 
