@@ -7,7 +7,7 @@
 - [技能配置](./Skills)
 
 ## API
-- [依赖](./API/Dependencies.md)
-- [注册一个伪装提供器](./API/Register_Disguise_Provider.md)
+- [依赖](./API/Dependencies)
+- [注册一个伪装提供器](./API/Register_Disguise_Provider)
 - 注册一个主动技能
 - 注册一个被动技能
