@@ -225,10 +225,18 @@
 
 <details close>
 
-<summary>减伤被动 -- morph:reduce_[magic | fall]_damage</summary>
+<summary>减伤被动</summary>
 
 ```JSONC
 "morph:reduce_magic_damage":
+{
+    "amount": 0.15, //要降低多少伤害？
+    "is_percentage": true //是否要按百分比计算？启用后，实际伤害将为（伤害 * (1 - amount)）
+}
+```
+
+```JSONC
+"morph:reduce_fall_damage":
 {
     "amount": 0.15, //要降低多少伤害？
     "is_percentage": true //是否要按百分比计算？启用后，实际伤害将为（伤害 * (1 - amount)）
