@@ -24,10 +24,7 @@
     "skillCooldown": 20, //技能冷却（单位：刻）
     "skillId": "morph:skillid", //技能ID
     "abilities": [], //此伪装拥有的所有被动技能
-    "projective": {}, //技能设置
-    "effect": {}, //技能设置
-    "explosion": {}, //技能设置
-    "teleport": {} //技能设置
+    "settings": {} //技能设置
 }
 ```
 
@@ -38,16 +35,19 @@
     "mobId": "player:Notch",
     "skillCooldown": 60,
     "skillId": "morph:launch_projective",
-    "projective":
-    {
-        "name": "minecraft:villager",
-        "speed_multiplier": 1.0
-    },
     "abilities":
     [
         "morph:can_fly",
         "morph:fire_resistance"
-    ]
+    ],
+    "settings":
+    {
+        "morph:launch_projective":
+        {
+            "name": "minecraft:villager",
+            "speed_multiplier": 1.0
+        }
+    }
 }
 ```
 
@@ -60,15 +60,15 @@
 ### 主动技能
 
 当前版本的插件包含以下这些技能可用，这些技能需要玩家主动触发才会工作：
-| ID | 描述 | 设置
-| --- | --- | ---
-| `morph:fake_equip` | 显示或隐藏自身装备 | 无
-| `morph:explode` | 自爆 | [爆炸设置](#爆炸设置)
-| `morph:launch_projective` | 发射实体 | [弹射物设置](#弹射物设置)
-| `morph:apply_effect` | 赋予状态效果 | [状态效果设置](#状态效果设置)
-| `morph:teleport` | 向实现方向传送 | [传送设置](#传送设置)
-| `morph:evoker` | 根据目标距离生成恼鬼或尖刺 | 无
-| `morph:none` | 声明某个ID没有技能 | 无
+| ID | 描述 
+| --- | --- 
+| `morph:fake_equip` | 显示或隐藏自身装备
+| `morph:explode` | 自爆
+| `morph:launch_projective` | 发射实体
+| `morph:apply_effect` | 赋予状态效果
+| `morph:teleport` | 向实现方向传送
+| `morph:evoker` | 根据目标距离生成恼鬼或尖刺
+| `morph:none` | 声明某个ID没有技能
 
 ### 被动技能
 
@@ -86,60 +86,48 @@
 | `morph:speed` | 持续获得速度III
 | `morph:feather_falling` | 持续获得缓降
 | `morph:no_fall_damage` | 免疫摔落伤害
-| `morph:reduce_fall_damage` | 减少10点摔落伤害
-| `morph:reduce_magic_damage` | 减少85%的魔法伤害
+| `morph:reduce_fall_damage` | 减少摔落伤害
+| `morph:reduce_magic_damage` | 减少魔法伤害
 | `morph:snowy` | 雪傀儡（
 | `morph:warden_less_aware` | 更不容易被真的监守者咆哮
-| `morph:chat_override` | 聊天覆盖（格式在config.yml中配置）
+| `morph:chat_override` | 聊天覆盖
 
 ## 设置技能
 
-<details close>
-
-<summary>弹射物设置</summary>
-
+技能在`settings`中设定，其格式应像下面这样：
 ```JSONC
+//...
+
+"settings":
 {
-    //...
-
-        "projective":
-        {
-            "name": "minecraft:wither_skull", //要发射的实体ID
-            "speed_multiplier": 1.0, //速度倍率
-            "sound_name": "entity.wither.shoot", //发射时要播放的音效
-            "sound_distance": 24, //音效播放距离
-            "max_target_distance": 0 //最大目标距离，为0则无限制
-        }
-
-    //...
+    "foo:bar": //技能ID
+    {
+        "option1": 0, //设置项及其对应的值
+        "option2": "value2"
+    },
+    "bar:bazz": //同上
+    {
+        //...
+    }
 }
+
+//...
 ```
 
-<summary>插件默认的主动技能</summary>
+目前插件自带的技能支持以下这些设置值：
 
-</details>
+### 主动技能
 
 <details close>
 
-<summary>状态效果设置</summary>
+<summary>爆炸设置 -- morph:explode</summary>
 
 ```JSONC
+"morph:explode":
 {
-    //...
-
-        "effect": 
-        {
-            "name": "minecraft:dolphins_grace", //药效ID
-            "multiplier": 0, //倍率
-            "duration": 180, //持续时间（单位：刻）
-            "acquiresWater": true, //是否需要在水里释放
-            "showGuardian": false, //释放是是否显示远古守卫者的粒子效果
-            "sound": "entity.elder_guardian.curse", //释放时播放的音效
-            "sound_distance": 0, //音效播放距离
-            "apply_distance": 9 //效果应用距离
-        }
-    
-    //...
+    "strength": 1.0, //爆炸强度（范围）
+    "sets_fire": false, //爆炸范围内是否要起火
+    "kills_self": false //自爆后玩家是否也要同归于尽?
 }
 ```
 
@@ -147,40 +135,102 @@
 
 <details close>
 
-<summary>爆炸设置</summary>
+<summary>弹射物设置 -- morph:launch_projective</summary>
 
 ```JSONC
+"morph:launch_projective":
 {
-    //...
-
-        "explosion": 
-        {
-            "killsSelf": true, //是否为自杀式爆炸
-            "strength": 3, //爆炸范围
-            "setsFire": false //爆炸范围内是否起火
-        }
-
-    //...
+    "name": "minecraft:fireball", //发射物的ID
+    "speed_mulitplier": 1.0, //速度倍率
+    "max_target_distance": 0.0, //最大目标距离，设置为0则不限制
+    "sound_name": "", //发射时的音效ID
+    "sound_distance": 0.0 //音效范围
 }
-
 ```
+
 </details>
 
 <details close>
 
-<summary>传送设置</summary>
+<summary>状态效果设置 -- morph:apply_effect</summary>
 
 ```JSONC
+"morph:apply_effect":
 {
-    //...
-
-        "teleport":
-        {
-            "max_distance": 32 //传送的最大距离
-        }
-
-    //...
+    "name": "minecraft:speed", //状态ID
+    "multiplier": 0, //状态倍率（实际等级为 1 + multiplier ）
+    "duration": 180, //持续时间（按游戏刻计算）
+    "apply_distance": 9.0, //应用范围
+    "acquires_water": false, //玩家是否需要在水里才能释放？
+    "show_guardian": false, //是否要向被应用的玩家显示远古守卫者效果?
+    "sound": "", //应用时的音效ID
+    "sound_distance": 0 //音效范围
 }
 ```
 
 </details>
+
+<details>
+
+<summary>传送设置 -- morph:teleport</summary>
+
+```JSONC
+"morph:teleport":
+{
+    "max_distance": 32.0 //传送的最大距离
+}
+```
+
+</details>
+
+### 被动技能
+<details close>
+
+<summary>飞行 -- morph:can_fly</summary>
+
+```JSONC
+"morph:can_fly":
+{
+    "fly_speed": 0.1 //飞行速度，0.1为正常玩家的飞行速度
+}
+```
+
+</details>
+
+<details close>
+
+<summary>聊天覆盖 -- morph:chat_override</summary>
+
+```JSONC
+"morph:chat_override":
+{
+    "message_pattern": "<who> --> <message>" //覆盖的消息格式，支持MiniMessage，需要在配置中启用自定义消息格式
+}
+```
+
+</details>
+
+<details close>
+
+<summary>遇水受伤 -- morph:takes_damage_from_water</summary>
+
+```JSONC
+"morph:takes_damage_from_water":
+{
+    "damage": 1.0 //玩家接触水时要受到多少点伤害？
+}
+```
+
+</details>
+
+<details close>
+
+<summary>减伤被动 -- morph:reduce_[magic | fall]_damage</summary>
+
+```JSONC
+"morph:reduce_magic_damage":
+{
+    "amount": 0.15, //要降低多少伤害？
+    "is_percentage": true //是否要按百分比计算？启用后，实际伤害将为（伤害 * (1 - amount)）
+}
+```
