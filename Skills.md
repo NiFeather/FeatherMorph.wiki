@@ -267,7 +267,7 @@
 Bossbar的附加属性支持以下两种：
 - `darken_screen`: 让天色暗淡
     - ![](./assets/Skills/flag_darken.webp)
-- `create_world_flag`: 创建末影龙那样的Boss迷雾
+- `create_world_flag`: 创建Boss迷雾
     - ![](./assets/Skills/flag_fog.webp)
 
 你可以将不同的flag添加到一起，例如：
