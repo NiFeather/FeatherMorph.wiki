@@ -7,7 +7,7 @@
 
 ### API
 
-- [依赖](./Dependencies)
+- [访问Morph的依赖管理器](./Dependencies)
 - [注册一个伪装提供器](./Register_Disguise_Provider)
 - [注册一个主动技能](./Register_Skill)
 - [注册一个被动技能](./Register_Ability)
