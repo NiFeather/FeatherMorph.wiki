@@ -91,6 +91,7 @@
 | `morph:snowy` | 雪傀儡（
 | `morph:warden_less_aware` | 更不容易被真的监守者咆哮
 | `morph:chat_override` | 聊天覆盖
+| `morph:bossbar` | 显示Bossbar
 
 ## 设置技能
 
@@ -242,3 +243,34 @@
     "is_percentage": true //是否要按百分比计算？启用后，实际伤害将为（伤害 * (1 - amount)）
 }
 ```
+
+</details>
+
+<details close>
+
+<summary>显示Bossbar -- morph:bossbar</summary>
+
+```JSONC
+"morph:bossbar":
+{
+    "name": "<name>", //Bossbar的显示名称，支持MiniMessage
+    "distance": 80.0, //此Bossbar的显示距离
+    "color": "purplr", //此Bossbar的color属性
+    "style": "progress", //此Bossbar的style属性
+    "flags": //此Bossbar的附加属性
+    [
+        "darken_screen"
+    ]
+}
+```
+
+Bossbar的附加属性支持以下两种：
+- `darken_screen`: 让天色暗淡
+    - ![](./assets/Skills/flag_darken.webp)
+- `create_world_flag`: 创建末影龙那样的Boss迷雾
+    - ![](./assets/Skills/flag_fog.webp)
+
+你可以将不同的flag添加到一起，例如：
+- ![](./assets/Skills/flag_fog_and_darken.webp)
+
+</details>
