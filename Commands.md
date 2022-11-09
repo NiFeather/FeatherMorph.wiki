@@ -29,4 +29,4 @@
 | `query <who>` | 查询`<who>`的伪装状态 | `xiamomc.morph.query`| 权限默认对管理员开放
 | `queryall` | 查询所有人（包括离线玩家）的伪装状态 | `xiamomc.morph.query`| 权限默认对管理员开放
 | `manage <grant \| revoke \| unmorph>` | 给与、剥夺或取消某人的伪装 | `xiamomc.manage.grant`<br>`xiamomc.manage.revoke`<br>`xiamomc.manage.unmorph` | 权限默认对管理员开放。<br>`grant`、`revoke`的ID格式与上方`/morph`的格式相同，*给与玩家伪装时只需要被给予的人在线*
-| `chatoverride <query \| toggle>` | 查看或切换聊天覆盖 | `xiamomc.manage.chatoverride.query`<br>`xiamomc.manage.chatoverride.toggle` | `query`权限应该默认对所有人开放，`toggle`权限默认对管理员开放
+| `option` | 查看或设置插件选项 | `xiamomc.morph.toggle.<...>` |
