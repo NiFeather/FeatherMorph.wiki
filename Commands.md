@@ -3,9 +3,9 @@
 ## 伪装与取消伪装
 | 指令 | 描述 | 权限 | 标注 |
 | --- | --- | --- | --- |
-| `/morph minecraft:<实体id>`<br>`/morph player:<玩家名>` | 最基础的伪装指令 | 对所有人开放 | 你可以像这样用：<br>`/morph minecraft:allay`<br>`/morph player:_kinopico_`
-| `/morphplayer <玩家名>` | 伪装为某个玩家 | 对所有人开放 | 此指令会自动将参数转换为对应的`/morph`指令执行。
-| `/unmorph` | 取消自己的伪装 | 对所有人开放
+| `/morph minecraft:<实体id>`<br>`/morph player:<玩家名>` | 最基础的伪装指令 | `xiamomc.morph.morph` | 你可以像这样用：<br>`/morph minecraft:allay`<br>`/morph player:Notch`
+| `/morphplayer <玩家名>` | 伪装为某个玩家 | `xiamomc.morph.morph` | 此指令会自动将参数转换为对应的`/morph`指令执行。
+| `/unmorph` | 取消自己的伪装 | `xiamomc.morph.unmorph`
 
 ## 交换请求
 ### `/request`
@@ -13,9 +13,9 @@
 
 | 子命令 | 描述 | 权限 |
 | --- | --- | --- |
-| `send` | 将交换请求发送给名为`<who>`的玩家 | 对所有人开放
-| `accept` | 接受`<who>`的交换请求。 | 对所有人开放
-|`deny` | 拒绝`<who>`的交换请求。| 对所有人开放
+| `send` | 将交换请求发送给名为`<who>`的玩家 | `xiamomc.morph.request.send`
+| `accept` | 接受`<who>`的交换请求。 | `xiamomc.morph.request.accept`
+| `deny` | 拒绝`<who>`的交换请求。| `xiamomc.morph.request.deny`
 
 ## 插件本体
 ### `/mmorph`

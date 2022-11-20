@@ -4,6 +4,7 @@
 - [伪装、取消伪装和使用技能](./Morphs)
 - [技能配置](./Skills)
 - [PlaceholderAPI](./PlaceholderAPI)
+- [权限](./Permissions)
 
 ### API
 
