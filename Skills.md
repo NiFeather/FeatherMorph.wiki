@@ -20,7 +20,7 @@
 
 ```JSONC
 {
-    "mobId": "foo:bar", //伪装ID，可以是"ld:foo"、"minecraft:bar"、"player:bazz"中的任何一种
+    "mobId": "foo:bar", //伪装ID，可以是"minecraft:foo"或"player:bar"
     "skillCooldown": 20, //技能冷却（单位：刻）
     "skillId": "morph:skillid", //技能ID
     "abilities": [], //此伪装拥有的所有被动技能
@@ -51,9 +51,17 @@
 }
 ```
 
+如果想给某一类伪装设置默认配置，只需要将`mobId`从`foo:bar`改为`foo:@default`就行：
+
+```JSONC
+{
+    "mobId": "player:@default", //为所有玩家伪装设置默认配置
+    //...
+}
+```
+
 * 配置中针对某个技能的设置如果不需要可以删除。
-* 像“player:foo”、“ld:bar”这样的子ID，插件会先查询他们的ID有没有配置，然后再查询其实体类型的ID配置，因此如果想为某个子ID禁用技能，为其单独创建一个“skillId”为“morph:none”的配置就行。
-    * 同理如果想为某个子ID设置特定的技能，单独为其创建配置即可。
+* 如果一个ID没有设置技能，插件会尝试查询他们的默认配置。
 
 ## 技能
 
@@ -128,7 +136,7 @@
 {
     "strength": 1.0, //爆炸强度（范围）
     "sets_fire": false, //爆炸范围内是否要起火
-    "kills_self": false //自爆后玩家是否也要同归于尽?
+    "kills_self": false //自爆后玩家是否也要同归于尽
 }
 ```
 
@@ -162,8 +170,8 @@
     "multiplier": 0, //状态倍率（实际等级为 1 + multiplier ）
     "duration": 180, //持续时间（按游戏刻计算）
     "apply_distance": 9.0, //应用范围
-    "acquires_water": false, //玩家是否需要在水里才能释放？
-    "show_guardian": false, //是否要向被应用的玩家显示远古守卫者效果?
+    "acquires_water": false, //玩家是否需要在水里才能释放
+    "show_guardian": false, //是否要向被应用的玩家显示远古守卫者粒子
     "sound": "", //应用时的音效ID
     "sound_distance": 0 //音效范围
 }
@@ -218,7 +226,7 @@
 ```JSONC
 "morph:takes_damage_from_water":
 {
-    "damage": 1.0 //玩家接触水时要受到多少点伤害？
+    "damage": 1.0 //玩家接触水时要受到多少点伤害
 }
 ```
 
@@ -231,16 +239,16 @@
 ```JSONC
 "morph:reduce_magic_damage":
 {
-    "amount": 0.15, //要降低多少伤害？
-    "is_percentage": true //是否要按百分比计算？启用后，实际伤害将为（伤害 * (1 - amount)）
+    "amount": 0.15, //要降低多少伤害
+    "is_percentage": true //是否要按百分比计算：启用后，实际伤害将为（伤害 * (1 - amount)）
 }
 ```
 
 ```JSONC
 "morph:reduce_fall_damage":
 {
-    "amount": 0.15, //要降低多少伤害？
-    "is_percentage": true //是否要按百分比计算？启用后，实际伤害将为（伤害 * (1 - amount)）
+    "amount": 0.15, //要降低多少伤害
+    "is_percentage": true //是否要按百分比计算：启用后，实际伤害将为（伤害 * (1 - amount)）
 }
 ```
 
@@ -255,7 +263,7 @@
 {
     "name": "<name>", //Bossbar的显示名称，支持MiniMessage
     "distance": 80.0, //此Bossbar的显示距离
-    "color": "purplr", //此Bossbar的color属性
+    "color": "purple", //此Bossbar的color属性
     "style": "progress", //此Bossbar的style属性
     "flags": //此Bossbar的附加属性
     [
