@@ -12,7 +12,7 @@ public class MyAwesomeAbility implements IMorphAbility<NoOpConfiguration>
     //...
 ```
 
-*一开始上手可以选择继承[MorphAbility](https://github.com/XiaMoZhiShi/MorphPlugin/blob/master/src/main/java/xiamomc/morph/abilities/MorphAbility.java)，里面会自动帮你处理一些事情，降低上手难度。*
+*一开始可以选择继承[MorphAbility](https://github.com/XiaMoZhiShi/MorphPlugin/blob/master/src/main/java/xiamomc/morph/abilities/MorphAbility.java)，里面会自动帮你处理一些事情，降低上手难度。*
 
 所有被动在添加时都会向服务器注册为Listener，因此你可以用`@EventHandler`来监听服务器事件。
 
