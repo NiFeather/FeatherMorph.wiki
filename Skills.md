@@ -1,8 +1,8 @@
 # 技能配置
 
-## 文件结构
+## 格式
 
-技能以JSON的格式存储在插件目录的`skills.json`中。
+技能以JSON的格式存储在插件目录的`skills.json`中:
 
 ```JSONC
 {
@@ -14,21 +14,25 @@
 }
 ```
 
-## 创建技能配置
-
-要创建一个技能配置，你只需要在文件的`configurations`中依照下面的模板新建一个子项:
+若要创建一个技能配置，你需要在`configurations`中依照下面的模板新建一个子项:
 
 ```JSONC
 {
     "mobId": "foo:bar", //伪装ID，可以是"minecraft:foo"或"player:bar"
-    "skillCooldown": 20, //技能冷却（单位：刻）
+    "skillCooldown": 20, //技能冷却（单位: 刻）
     "skillId": "morph:skillid", //技能ID
-    "abilities": [], //此伪装拥有的所有被动技能
-    "settings": {} //技能设置
+    "abilities":
+    [
+        //此伪装拥有的所有被动技能
+    ], 
+    "settings":
+    {
+        //技能设置
+    }
 }
 ```
 
-例如, 如果想为`player:Notch`创建一个可以每3秒发射一只村民, 并且拥有飞行和火焰抗性, 那么可以这么写:
+例如, 如果想为`minecraft:ghast`创建一个可以每3秒发射一个火球, 并且拥有飞行和火焰抗性, 那么可以这么写:
 
 ```JSONC
 {
@@ -44,14 +48,13 @@
     {
         "morph:launch_projective":
         {
-            "name": "minecraft:villager",
-            "speed_multiplier": 1.0
+            "name": "minecraft:fireball"
         }
     }
 }
 ```
 
-如果想给某一类伪装设置默认配置，只需要将`mobId`从`foo:bar`改为`foo:@default`就行：
+如果想给某一类伪装设置默认配置，只需要将`mobId`从`foo:bar`改为`foo:@default`就行: 
 
 ```JSONC
 {
@@ -61,26 +64,26 @@
 ```
 
 * 配置中针对某个技能的设置如果不需要可以删除。
-* 如果一个ID没有设置技能，插件会尝试查询他们的默认配置。
+* 如果某一个ID没有设置技能，插件会尝试查询他们的默认配置。
 
 ## 技能
 
 ### 主动技能
 
-当前版本的插件包含以下这些技能可用，这些技能需要玩家主动触发才会工作：
+当前版本的插件包含以下这些技能可用，这些技能需要玩家主动触发才会工作: 
 | ID | 描述 
 | --- | --- 
-| `morph:fake_equip` | 显示或隐藏自身装备
+| `morph:fake_equip` | 显示/隐藏自身装备
 | `morph:explode` | 自爆
 | `morph:launch_projective` | 发射实体
 | `morph:apply_effect` | 赋予状态效果
-| `morph:teleport` | 向实现方向传送
+| `morph:teleport` | 向视线方向传送
 | `morph:evoker` | 根据目标距离生成恼鬼或尖刺
 | `morph:none` | 声明某个ID没有技能
 
 ### 被动技能
 
-当前版本的插件包含以下这些被动技能可用，这些技能会自动触发：
+当前版本的插件包含以下这些被动技能可用，这些技能会自动触发: 
 | ID | 描述
 | --- | ---
 | `morph:can_fly` | 飞行
@@ -91,19 +94,19 @@
 | `morph:night_vision` | 持续夜视
 | `morph:normal_jump_boost` | 持续获得跳跃提升II
 | `morph:small_jump_boost` | 持续获得跳跃提升I
-| `morph:speed` | 持续获得速度III
 | `morph:feather_falling` | 持续获得缓降
 | `morph:no_fall_damage` | 免疫摔落伤害
-| `morph:reduce_fall_damage` | 减少摔落伤害
-| `morph:reduce_magic_damage` | 减少魔法伤害
-| `morph:snowy` | 雪傀儡（
-| `morph:warden_less_aware` | 更不容易被真的监守者咆哮
+| `morph:reduce_fall_damage` | 降低受到的摔落伤害
+| `morph:reduce_magic_damage` | 降低受到的魔法伤害
+| `morph:snowy` |  在路径上留下雪迹，免疫冰冻伤害，并在高温群系自燃
+| `morph:warden_less_aware` | 降低监守者愤怒值的增长速度
 | `morph:chat_override` | 聊天覆盖
 | `morph:bossbar` | 显示Bossbar
+| `morph:attribute_modify` | 属性修饰符
 
 ## 设置技能
 
-技能在`settings`中设定，其格式应像下面这样：
+技能在`settings`中设定，其格式应类似于下面这样: 
 ```JSONC
 //...
 
@@ -123,13 +126,11 @@
 //...
 ```
 
-目前插件自带的技能支持以下这些设置值：
-
-### 主动技能
+目前插件自带的技能支持以下这些设置: 
 
 <details close>
 
-<summary>爆炸设置 -- morph:explode</summary>
+<summary>morph:explode</summary>
 
 ```JSONC
 "morph:explode":
@@ -144,7 +145,7 @@
 
 <details close>
 
-<summary>弹射物设置 -- morph:launch_projective</summary>
+<summary>morph:launch_projective</summary>
 
 ```JSONC
 "morph:launch_projective":
@@ -161,7 +162,7 @@
 
 <details close>
 
-<summary>状态效果设置 -- morph:apply_effect</summary>
+<summary>morph:apply_effect</summary>
 
 ```JSONC
 "morph:apply_effect":
@@ -181,7 +182,7 @@
 
 <details>
 
-<summary>传送设置 -- morph:teleport</summary>
+<summary>morph:teleport</summary>
 
 ```JSONC
 "morph:teleport":
@@ -192,10 +193,9 @@
 
 </details>
 
-### 被动技能
 <details close>
 
-<summary>飞行 -- morph:can_fly</summary>
+<summary>morph:can_fly</summary>
 
 ```JSONC
 "morph:can_fly":
@@ -208,12 +208,12 @@
 
 <details close>
 
-<summary>聊天覆盖 -- morph:chat_override</summary>
+<summary>morph:chat_override</summary>
 
 ```JSONC
 "morph:chat_override":
 {
-    "message_pattern": "<who> --> <message>" //覆盖的消息格式，支持MiniMessage，需要在配置中启用自定义消息格式
+    "message_pattern": "[<who>] <message>" //覆盖的消息格式，支持MiniMessage，需要在配置中启用自定义消息格式
 }
 ```
 
@@ -221,12 +221,12 @@
 
 <details close>
 
-<summary>遇水受伤 -- morph:takes_damage_from_water</summary>
+<summary>morph:takes_damage_from_water</summary>
 
 ```JSONC
 "morph:takes_damage_from_water":
 {
-    "damage": 1.0 //玩家接触水时要受到多少点伤害
+    "damage": 1.0 //玩家接触水时每tick要受到多少点伤害
 }
 ```
 
@@ -234,13 +234,13 @@
 
 <details close>
 
-<summary>减伤被动</summary>
+<summary>morph:reduce_magic_damage / morph:reduce_fall_damage</summary>
 
 ```JSONC
 "morph:reduce_magic_damage":
 {
     "amount": 0.15, //要降低多少伤害
-    "is_percentage": true //是否要按百分比计算：启用后，实际伤害将为（伤害 * (1 - amount)）
+    "is_percentage": true //是否要按百分比计算: 启用后，实际伤害将为（伤害 * (1 - amount)）
 }
 ```
 
@@ -248,7 +248,7 @@
 "morph:reduce_fall_damage":
 {
     "amount": 0.15, //要降低多少伤害
-    "is_percentage": true //是否要按百分比计算：启用后，实际伤害将为（伤害 * (1 - amount)）
+    "is_percentage": true //是否要按百分比计算: 启用后，实际伤害将为（伤害 * (1 - amount)）
 }
 ```
 
@@ -256,7 +256,7 @@
 
 <details close>
 
-<summary>显示Bossbar -- morph:bossbar</summary>
+<summary>morph:bossbar</summary>
 
 ```JSONC
 "morph:bossbar":
@@ -267,18 +267,36 @@
     "style": "progress", //此Bossbar的style属性
     "flags": //此Bossbar的附加属性
     [
-        "darken_screen"
+        "darken_screen",
+        //...
     ]
 }
 ```
 
-Bossbar的附加属性支持以下两种：
-- `darken_screen`: 让天色暗淡
-    - ![](./assets/Skills/flag_darken.webp)
-- `create_world_flag`: 创建Boss迷雾
-    - ![](./assets/Skills/flag_fog.webp)
+Bossbar的附加属性支持以下两种: 
+- `darken_screen`: 使天色变暗
+- `create_world_flag`: 生成末影龙的Boss迷雾
 
-你可以将不同的flag添加到一起，例如：
-- ![](./assets/Skills/flag_fog_and_darken.webp)
+</details>
+
+<details close>
+
+<summary>morph:attribute_modify</summary>
+
+```JSONC
+"morph:attribute_modify":
+[
+    {
+        "name": "minecraft:generic.movement_speed", //目标属性的名称
+        "type": "multiply_base", //运算模式
+        "value": 0.5 //修饰值
+    },
+    {
+        //...
+    }
+]
+```
+
+有关属性的名称和运算模式，请参考[Minecraft Wiki](https://minecraft.fandom.com/zh/wiki/%E5%B1%9E%E6%80%A7#%E5%B1%9E%E6%80%A7)
 
 </details>
