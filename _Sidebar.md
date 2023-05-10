@@ -5,3 +5,4 @@
 - [技能配置](./Skills)
 - [PlaceholderAPI](./PlaceholderAPI)
 - [权限](./Permissions)
+- [Languages](./Language-files-(Messages-and-Localization))
