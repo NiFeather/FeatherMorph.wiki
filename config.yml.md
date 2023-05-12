@@ -54,7 +54,7 @@
 ## Language
 * `code`: Sets the default language for this plugin
     - Accepts: `String`
-    - Default: `en_us` *(May change depends on the system language on first startup)*
+    - Default: `en_us` *(May change depends on the system language)*
 
 * `single_language`: Should we always use the default language to send messages?
     - Accepts: `Boolean (true|false)`
