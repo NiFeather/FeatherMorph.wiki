@@ -3,8 +3,10 @@
     * Accepts: `String`
     * Default: `<color:#dddddd>≡ FM » <message>`
 
-* `modify_bounding_boxes`: Modify players' bounding box depending on their disguise
-    - *Slight glitches may occur when flying around, not fixable now unless there's something like `mixin` for Paper platforms :(*
+* `modify_bounding_boxes`: Modify players' bounding boxes depending on their disguise
+    - *Some glitches may occur when moving around if the disguise has a smaller bounding box than the player*
+    - *Sadly there's no way (at least for me) to fix them since it happens somewhere that is out of our control*
+    - ***Requires client integration to fully work***
     - Accepts: `Boolean (true|false)`
     - Default: `false`
 
@@ -12,7 +14,7 @@
     - Accepts: `Boolean (true|false)`
     - Default: `true`
 
-* `unmorph_on_death`: Unmorph players when they dies
+* `unmorph_on_death`: Unmorph players when they die
     - Accepts: `Boolean (true|false)`
     - Default: `true`
 
@@ -41,7 +43,7 @@
 
 * `UseCustomRenderer`: Should we try to override any existing chat plugins?
     - *If you have a proxy-side chat plugin, you may want to add this plugin to the whitelist or something that passes chat to the server.*
-    - *However if there aren't any chat plugins, leaving this off might be a better choice.*
+    - *However, leaving this off might be a better choice if there aren't any chat plugins.*
     - Accepts: `Boolean (true|false)`
     - Default: `true`
 
@@ -92,18 +94,18 @@
     - Default: `-1 (Unlimited)`
 
 * `ignore_disguised`: Should we ignore disguised players?
-    - *This will filters out targets disguised as something else*
+    - *This will filter out targets disguised as something else*
     - Accepts: `Boolean`
     - Default: `true`
 
 * `destroy_timeout`: How many ticks should we wait to reset progress when simulating block destroy if there's no operation?
-    - *Values that are too small may cause the progress to reset repeatedly with a bad network*
+    - *Values that are too small may cause the progress to reset repeatedly with a lousy network*
     - Accepts: `Integer`
     - Default: `20 (1 second)`
 
-* `selection_mode`: The selection mode used for this plugin to search target
-    - *by_name ~> Search for the specific player who matches our disguised name*
-    - *by_sight ~> Search for the nearest player who matches our disguise target within 5 blocks in sight. A player disguised as our target can also be selected*
+* `selection_mode`: The selection mode used for this plugin to search targets
+    - *by_name ↦ Search for the specific player who matches our disguised name*
+    - *by_sight ↦ Search for the nearest player who matches our disguise target within 5 blocks in sight. A player disguised as our target can also be selected*
     - Accepts: `(by_name|by_sight)`
     - Default: `by_name`
 
@@ -130,7 +132,7 @@
     - Accepts: `Boolean (true|false)`
     - Default: `false`
 
-* `allow_drop`: Make the controlled player drop items from its main hand when the controller do the same thing while sneaking
+* `allow_drop`: Make the controlled player drop items from its main hand when the controller does the same thing while sneaking
     - Accepts: `Boolean (true|false)`
     - Default: `false`
 
@@ -160,6 +162,6 @@
     - Accepts: `Boolean (true|false)`
     - Default: `false`
 
-* `force_version`: Kick players if their client mod doesn't match out API version
+* `force_version`: Kick players if their client mod doesn't match our API version
     - Accepts: `Boolean (true|false)`
     - Default: `false`
