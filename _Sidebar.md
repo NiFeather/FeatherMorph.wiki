@@ -6,4 +6,5 @@
 - [PlaceholderAPI](./PlaceholderAPI)
 - [权限](./Permissions)
 - [Languages](./Language-files-(Messages-and-Localization))
+- [Skills and Abilities](./Skills-and-abilities)
 - [config.yml](./config.yml)
