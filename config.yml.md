@@ -87,6 +87,16 @@
     - Accepts: `Boolean`
     - Default: `true`
 
+## Fly ability options
+* `exhaustion_base`: The base distance for Hunger consumption
+    - *Player's Hunger will drop one level (Half of a drumstick) once they have traveled this far*
+    - Accepts: `A valid number`
+    - Default: `200.0`
+
+* `idle_consumption`: Add a minimal consumption limit (20% of the configured consumption speed) as an "Idle consumption" for players per tick
+    - Accepts: `Boolean (true|false)`
+    - Default: `true`
+
 ## InteractionMirror
 * `normalDistance`: Maximum affect distance
     - *Set to 0 to disable this feature, or -1 to disable the limit*
