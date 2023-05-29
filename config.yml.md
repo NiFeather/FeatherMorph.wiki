@@ -33,6 +33,8 @@
       bannedDisguises:
         - 'player:Notch'
         - 'minecraft:enderman'
+        - 'minecraft:any' # Disable all disguises under `minecraft` namespace (Before 0.11.3)
+        - 'minecraft:@default' # Disable all disguises under `minecraft` namespace (After 0.11.3)
     - Accepts: `String list`
     - Default: `[] (Empty list)`
 
