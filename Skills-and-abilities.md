@@ -1,5 +1,7 @@
 ## Skills and abilities... what's the difference?
-They are mostly the same thing: Give player buffs/debuffs. The only difference is that *Skills* always need players to activate them manually to take place, while *Abilities* are not because they activate themselves automatically if the situation fits.
+They are mostly the same thing: A special mechanic or a buff/debuff that applies to the player. The only difference is that *Skills* always need players to activate them manually to take place, while *Abilities* are not because they activate automatically if the situation fits.
+
+*You can activate skills by holding a feather and then `Sneak+Right Click`.*
 
 ## How many skills/abilities are implemented?
 We currently implemented skills and abilities for these disguises:
@@ -35,6 +37,8 @@ We currently implemented skills and abilities for these disguises:
 | Fishes, Dolphin, Guardians, Tadpole, Axolotl | Dries out on the land
 | Magma Cube, Blaze, Wither Skeleton, Zombified Piglin, Zombified Hoglin, Ghast, Strider, <br> Wither, Ender Dragon, Warden | Fire Resistance
 | Allay, Bat, Bee <br> Wither, Ender Dragon <br> Ghast, Blaze <br>Vex, Parrot, Phantom | Fly
+| Spider | Climb walls without ladders
+| Cave Spider, Husk, Wither Skeleton | Applies effect to any players and entities they hit
 | Enderman <br> Bat | Night Vision
 | Goat | Takes 10 less fall damage
 | Witch | Takes 85% less magic damage
