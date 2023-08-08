@@ -1,7 +1,3 @@
-### Index
-- [Morphing](#Morphing)
-- [Managing](#Managing)
-
 ### Morphing
 | Node | Description | Default |
 | --- | --- | --- |
