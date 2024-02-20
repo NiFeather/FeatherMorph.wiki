@@ -20,4 +20,4 @@
 | xiamomc.morph.queryall | Allows listing all disguised players | op |
 | xiamomc.morph.reload | Allows reloading the configuration | op |
 | xiamomc.morph.stat | Allows usage for `/fm stat` command | op |
-| xiamomc.morph.toggle.*[...]* | Allows changing settings using the `/fm option` command | op |
+| xiamomc.morph.toggle | Allows changing settings using the `/fm option` command | op |
