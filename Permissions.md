@@ -34,4 +34,4 @@
 | xiamomc.morph.disguise_revealing | Whether a player can see disguises' holder name with Client Integration | unset; `op` in 1.0.10 |
 | xiamomc.morph.can_fly | Whether a player can use the fly ability | true |
 | xiamomc.morph.can_fly.always| Whether a player can always use the fly ability, ignoring the conditions | unset |
-| xiamomc.morph.can_fly.in.<world>| Whether a player can use the fly ability in a world | *unset, `true` by default* |
+| xiamomc.morph.can_fly.in.\<world\>| Whether a player can use the fly ability in a world | *unset, `true` by default* |
