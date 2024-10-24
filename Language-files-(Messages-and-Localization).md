@@ -4,4 +4,4 @@ You can edit them like [the one in resource packs](https://minecraft.fandom.com/
 
 If a language is not supported, you might find out it doesn't exist or it's an empty file. For this situation, you can copy the contents in `en_us.json` to make translations.
 
-If you find out your language is not supported or needs some tweaks, [feel free to contribute your translations!](https://github.com/XiaMoZhiShi/MorphPlugin/pulls)
+If you find out your language is not supported or needs some tweaks, [feel free to contribute your translations!](https://github.com/niFeather/FeatherMorph/pulls)
