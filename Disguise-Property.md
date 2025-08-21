@@ -38,6 +38,7 @@ All properties currently supported by the plugin are listed below.
 | `armor_stand/right_arm_rotation` | Float Array | ^ |
 | `armor_stand/left_leg_rotation` | Float Array | ^ |
 | `armor_stand/right_leg_rotation` | Float Array | ^ |
+| `cat/collar_color` ( Added in 2.4.1 ) | Dye Color | Values from [DyeColor](https://jd.papermc.io/paper/1.21.8/org/bukkit/DyeColor.html) |
 | `cat/variant` | Cat Variant | Any cat variant supported by the server |
 | `cat/owner` | UUID | A valid UUID string |
 | `chicken/variant` | Chicken Variant | Any chicken variant supported by the server |
@@ -71,6 +72,7 @@ All properties currently supported by the plugin are listed below.
 | `villager/type` | Villager Type | Any villager type supported by the server |
 | `villager/profession` | Villager Profession | Any villager profession supported by the server |
 | `villager/level` | Integer | Integer from 1 to 6 |
+| `wolf/collar_color` ( Added in 2.4.1 ) | Dye Color | Values from [DyeColor](https://jd.papermc.io/paper/1.21.8/org/bukkit/DyeColor.html) |
 | `wolf/owner` | UUID | A valid UUID string |
 | `wolf/variant` | Wolf Variant | Any wolf variant supported by the server |
 | `zombie/is_baby` | Boolean | `true` or `false` |
