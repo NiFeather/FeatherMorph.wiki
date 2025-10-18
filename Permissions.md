@@ -1,5 +1,9 @@
 *The actual behavior for permissions with an `unset` default depends on the platform you use. For most situations, it should be `op`*
 
+**Starting from 1.21.9, permission docs have been moved to the `docs/` directory in the repository! Pick the branch your server is running on and see the doc there instead!**
+
+---
+
 ### Morphing
 | Node | Description | Default |
 | --- | --- | --- |
