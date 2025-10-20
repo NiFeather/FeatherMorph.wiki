@@ -1,2 +1,1 @@
-# 主页
-欢迎来到MorphPlugin正在施工的Wiki！
+We are now slowly migrating our wiki to the `docs/` directory under the repository. You can have a look if interested!
